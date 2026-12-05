@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import edu.dei.examination.cmsexm.model.UserApplicationAccess;
 
-@Repository
+
 public interface UserApplicationAccessRepository
         extends JpaRepository<UserApplicationAccess, Integer> {
 

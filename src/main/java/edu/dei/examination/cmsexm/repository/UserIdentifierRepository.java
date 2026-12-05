@@ -29,6 +29,11 @@ public interface UserIdentifierRepository
     
     
     List<UserIdentifier> findByUserId(Integer userId);
+    
+    
+    
+    Optional<UserIdentifier> findByStatusAndUser_Id(UserIdentifier.Status status, Integer userId);
+    
 
    
 

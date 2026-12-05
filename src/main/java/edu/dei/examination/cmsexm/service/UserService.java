@@ -16,11 +16,14 @@ import org.springframework.transaction.annotation.Transactional;
 import edu.dei.examination.cmsexm.model.ERole;
 import edu.dei.examination.cmsexm.model.Role;
 import edu.dei.examination.cmsexm.model.User;
+import edu.dei.examination.cmsexm.model.UserApplicationAccess;
 import edu.dei.examination.cmsexm.model.UserIdentifier;
 import edu.dei.examination.cmsexm.payload.request.UserDTO;
 import edu.dei.examination.cmsexm.repository.RoleRepository;
 import edu.dei.examination.cmsexm.repository.UserIdentifierRepository;
 import edu.dei.examination.cmsexm.repository.UserRepository;
+
+import edu.dei.examination.cmsexm.repository.UserApplicationAccessRepository;
 //import edu.dei.examination.phd.service.UserDTO;
 //import edu.dei.examination.phd.service.UserRole;
 //import edu.dei.examination.phd.service.UserRoleId;
@@ -41,6 +44,8 @@ public class UserService {
 	private UserIdentifierRepository userIdentifierRepository;
 	
 	@Autowired private PasswordService passwordService;
+	
+	@Autowired private UserApplicationAccessRepository userAppAcessRepo ;
 	
 	
     @Transactional
@@ -109,15 +114,30 @@ public class UserService {
 		user.setEmail(useremail);
 		user.setName(dto.getName());
 		user.setPhone(dto.getPhone());
+		UserApplicationAccess uaa = new UserApplicationAccess();
+		
+		
 		
 
 		// roles = new HashSet<>(roleRepository.findAllById(dto.getRoleIds()));
 		
 		user.setRoles(roles);
 		
+		
+		
 
 		 userRepository.save(user);
+		 uaa.setApplicationCode("PHD");
+		 uaa.setUser(user);
+		 String name = user.getName();
+		 String username = user.getUsername();
+		
 		// passwordService.sendResetLink(user.getEmail());
+		 
+		// give access to PHD application 
+			
+			userAppAcessRepo.save(uaa);
+			 passwordService.sendWelcomeEmail(useremail,  username,name);
 		 
 		 return user;
 		 

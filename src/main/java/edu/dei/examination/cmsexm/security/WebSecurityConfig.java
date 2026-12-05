@@ -131,13 +131,13 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 			
 			.antMatchers("/api/auth/**").permitAll()
 			.antMatchers("/cmsexam/api/auth/**").permitAll()
-			 .antMatchers("/cmsexam/api/users/**").hasAuthority("ROLE_ADMIN")
-			 .antMatchers("/api/users/**").hasAuthority("ROLE_ADMIN")
+			 .antMatchers("/cmsexam/api/users/**").hasAnyAuthority("ROLE_ADMIN","ROLE_EXAMADMIN")
+			 .antMatchers("/api/users/**").hasAnyAuthority("ROLE_ADMIN","ROLE_EXAMADMIN")
 					
 			 .antMatchers("/cmsexam/phd/api/remarks/**").permitAll()
 	         .antMatchers("/cmsexam/phd/api/reviewer/**").permitAll()
 	        
-	         .antMatchers("/cmsexam/phd/api/assign/**").hasAuthority("ROLE_ADMIN")
+	         .antMatchers("/cmsexam/phd/api/assign/**").hasAnyAuthority("ROLE_ADMIN","ROLE_EXAMADMIN")
 	          
 				
 				.antMatchers("/cmsexam/phd/api/scholars/generate/**").hasAuthority("ROLE_ADMIN")

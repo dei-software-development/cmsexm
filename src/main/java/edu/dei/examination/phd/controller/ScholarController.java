@@ -28,6 +28,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import edu.dei.examination.cmsexm.exception.ResourceNotFoundException;
 import edu.dei.examination.cmsexm.model.User;
+import edu.dei.examination.cmsexm.model.UserIdentifier;
+import edu.dei.examination.cmsexm.repository.UserIdentifierRepository;
 import edu.dei.examination.cmsexm.security.jwt.JwtUtils;
 import edu.dei.examination.cmsexm.service.PasswordService;
 import edu.dei.examination.phd.dto.ApiResponse;
@@ -48,8 +50,12 @@ public class ScholarController {
 	@Autowired
 	JwtUtils jwtUtils;
 
+	@Autowired 
+	private UserIdentifierRepository userIdentifierRepo;
+	
 	private final ScholarService scholarService;
 	private final PasswordService passwordService;
+	
 
 	public ScholarController(ScholarService scholarService,PasswordService passwordService) {
 		this.scholarService = scholarService;
@@ -229,7 +235,7 @@ public class ScholarController {
 	}
 	
 	
-	@PreAuthorize("hasAnyRole('ADMIN','EXAMADMIN')")
+	@PreAuthorize("hasAnyRole('ADMIN')")
 	@GetMapping("/create-scholar-accounts")
 	public ResponseEntity<byte[]> createScholarAccounts() throws Exception {
 
@@ -278,7 +284,15 @@ public class ScholarController {
 	        }
 	    }
 	 // Send the password setup link
-	    passwordService.sendResetLink(useremail);
+	    //passwordService.sendResetLink(useremail);
+	   // user.getIdentifiers().
+	    UserIdentifier ui     =userIdentifierRepo.findByStatusAndUser_Id(UserIdentifier.Status.ACTIVE, user.getId())
+	    		.orElseThrow(() ->
+        new RuntimeException("User Identifier not found"));
+	    
+	    String username = ui.getIdentifierValue();
+	    
+	    passwordService.sendWelcomeEmail(useremail, username, user.getName());
 
 
 	    Map<String, Object> response = new HashMap<String, Object>();
